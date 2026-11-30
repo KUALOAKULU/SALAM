@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Service KUA Loa Kulu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-navy: #051320;
+      --bg-teal: #0e2e42;
+      --gold-bright: #fff3b8;
+      --gold-mid: #d4af37;
+      --gold-dark: #8c6719;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(180deg, #04101b 0%, #0b2638 42%, #081c2b 75%, #0e1e1c 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ================= HIASAN LATAR BELAKANG DINAMIS ================= */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 50% 14%, rgba(255, 224, 130, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 12% 35%, rgba(255, 200, 90, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 35%, rgba(255, 200, 90, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(255, 215, 115, 0.32) 0%, transparent 48%);
+      animation: bgPulse 8s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes bgPulse {
+      0% { opacity: 0.78; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    /* Pola Geometris Islami Bintang 8 (Khatam) */
+    .islamic-geo {
+      position: fixed;
+      inset: 0;
+      opacity: 0.14;
+      background-image: 
+        radial-gradient(circle at 20px 20px, #ffe699 1.5px, transparent 1.5px),
+        linear-gradient(45deg, rgba(212, 175, 55, 0.16) 1px, transparent 1px),
+        linear-gradient(-45deg, rgba(212, 175, 55, 0.16) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Mandala Geometris Berputar Pelan di Belakang Header */
+    .bg-mandala {
+      position: fixed;
+      top: -85px;
+      left: 50%;
+      width: 460px;
+      height: 460px;
+      margin-left: -230px;
+      opacity: 0.16;
+      animation: rotateMandala 48s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes rotateMandala {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Siluet Kubah Masjid & Menara di Bagian Bawah Layar */
+    .mosque-skyline {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.65;
+      filter: drop-shadow(0 -6px 20px rgba(212, 175, 55, 0.25));
+    }
+
+    /* Canvas Animasi Partikel, Bintang Jatuh & Gelombang Cahaya */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Kontainer Utama Mobile-First */
+    .wrapper {
+      width: 100%;
+      max-width: 520px;
+      padding: 14px 14px 68px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= SEPASANG LENTERA EMAS (FANOOS) BERAYUN ================= */
+    .lantern-wrap {
+      position: absolute;
+      top: -14px;
+      width: 52px;
+      z-index: 5;
+      pointer-events: none;
+      transform-origin: top center;
+    }
+
+    .lantern-left {
+      left: 6px;
+      animation: swingLeft 4.4s ease-in-out infinite alternate;
+    }
+
+    .lantern-right {
+      right: 6px;
+      animation: swingRight 4.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes swingLeft {
+      0% { transform: rotate(-4deg); }
+      100% { transform: rotate(4.5deg); }
+    }
+
+    @keyframes swingRight {
+      0% { transform: rotate(4.5deg); }
+      100% { transform: rotate(-4deg); }
+    }
+
+    .lantern-flame {
+      animation: flickerGlow 2.2s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes flickerGlow {
+      0% { opacity: 0.72; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* ================= HEADER BINGKAI KUBAH EMAS ================= */
+    .header-box {
+      position: relative;
+      width: 100%;
+      margin-top: 10px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7));
+      animation: floatHeader 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatHeader {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-4px); }
+    }
+
+    .dome-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .header-text-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 34px 44px 16px;
+    }
+
+    .header-badge-mini {
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      opacity: 0.92;
+      text-shadow: 0 0 8px rgba(255, 224, 130, 0.85);
+    }
+
+    .title-line-1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.02rem, 4.2vw, 1.32rem);
+      letter-spacing: 0.8px;
+      background: linear-gradient(180deg, #fff9db 0%, #f3cf6b 50%, #b3831e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+      margin-bottom: 3px;
+    }
+
+    .title-line-2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.08rem, 4.4vw, 1.38rem);
+      letter-spacing: 1.8px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 16px rgba(255, 224, 130, 0.55);
+    }
+
+    /* ================= PANEL KACA UTAMA DENGAN LENGKUNGAN MIHRAB ================= */
+    .glass-board {
+      position: relative;
+      background: linear-gradient(180deg, rgba(16, 44, 66, 0.58) 0%, rgba(9, 25, 40, 0.76) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 34px 34px 28px 28px;
+      padding: 28px 12px 30px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 
+        0 20px 45px rgba(0, 0, 0, 0.6),
+        inset 0 0 32px rgba(255, 230, 153, 0.12);
+      overflow: hidden;
+    }
+
+    /* Garis Lengkungan Mihrab Islami di Bagian Atas Panel */
+    .mihrab-arch-bg {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      height: 110px;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    /* Ornamen Sudut Emas pada Panel Utama */
+    .corner-ornament {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+    /* Garis Pemisah Tengah Vertikal Bercahaya */
+    .center-divider {
+      position: absolute;
+      top: 32px;
+      bottom: 32px;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(255, 230, 153, 0.38) 25%, rgba(212, 175, 55, 0.55) 50%, rgba(255, 230, 153, 0.38) 75%, transparent);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* GRID 2 KOLOM SEPERTI DI GAMBAR */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Efek Zig-Zag: Kolom kanan turun sedikit lebih rendah */
+    .col-right {
+      margin-top: 34px;
+    }
+
+    /* ================= DESAIN TOMBOL KAPSUL EMAS + KILAU ================= */
+    .pill-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 66px;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(26, 58, 84, 0.86), rgba(11, 26, 42, 0.95));
+      border: 1.5px solid rgba(229, 190, 83, 0.7);
+      border-radius: 40px;
+      box-shadow: 
+        0 8px 18px rgba(0, 0, 0, 0.48),
+        inset 0 1px 1px rgba(255, 246, 204, 0.32),
+        0 0 14px rgba(212, 175, 55, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    /* Lapisan Kilau Cahaya Menyapu Tombol */
+    .pill-shine {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .pill-shine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 243, 184, 0.24), transparent);
+      transform: skewX(-25deg);
+      animation: btnSweep 6s infinite;
+    }
+
+    .col-left .pill-card:nth-child(even) .pill-shine::after { animation-delay: 1.5s; }
+    .col-right .pill-card:nth-child(odd) .pill-shine::after { animation-delay: 2.5s; }
+    .col-right .pill-card:nth-child(even) .pill-shine::after { animation-delay: 4s; }
+
+    @keyframes btnSweep {
+      0%, 45% { left: -130%; }
+      100% { left: 170%; }
+    }
+
+    .pill-card:hover, .pill-card:active {
+      transform: translateY(-4px) scale(1.025);
+      border-color: #fff6cc;
+      background: linear-gradient(135deg, rgba(36, 76, 108, 0.94), rgba(16, 38, 60, 0.98));
+      box-shadow: 
+        0 12px 24px rgba(0, 0, 0, 0.65),
+        0 0 22px rgba(255, 224, 130, 0.58);
+    }
+
+    /* Kolom Kiri: Ikon di Kiri, Teks di Kanan */
+    .col-left .pill-card {
+      padding: 8px 10px 8px 56px;
+      border-top-left-radius: 34px;
+      border-bottom-left-radius: 34px;
+      border-top-right-radius: 18px;
+      border-bottom-right-radius: 18px;
+    }
+
+    /* Kolom Kanan: Teks di Kiri, Ikon di Kanan */
+    .col-right .pill-card {
+      padding: 8px 56px 8px 10px;
+      border-top-right-radius: 34px;
+      border-bottom-right-radius: 34px;
+      border-top-left-radius: 18px;
+      border-bottom-left-radius: 18px;
+    }
+
+    /* ================= LINGKARAN IKON SVG 3D DENGAN GERAK DINAMIS ================= */
+    .orb-icon {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #31648a, #0c1f30 75%);
+      border: 2px solid #f0cb62;
+      box-shadow: 
+        0 0 18px rgba(255, 224, 130, 0.45),
+        inset 0 0 12px rgba(255, 246, 204, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    /* Cincin Orbit Berputar di Sekitar Ikon */
+    .orb-icon::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 232, 155, 0.55);
+      animation: orbitSpin 12s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Denyut Cahaya Halus di Belakang Ikon */
+    .orb-icon::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      box-shadow: 0 0 14px rgba(255, 215, 100, 0.65);
+      animation: orbPulse 2.8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbPulse {
+      0% { opacity: 0.35; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .col-left .orb-icon { left: -6px; }
+    .col-right .orb-icon { right: -6px; }
+
+    /* SVG Ikon 3D Bergerak Dinamis */
+    .orb-icon svg {
+      width: 42px;
+      height: 42px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
+      animation: iconFloat 3.2s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    /* Variasi Jeda Gerak Tiap Ikon Agar Terlihat Hidup */
+    .col-left .pill-card:nth-child(1) .orb-icon svg { animation-delay: 0s; }
+    .col-left .pill-card:nth-child(2) .orb-icon svg { animation-delay: 0.5s; }
+    .col-left .pill-card:nth-child(3) .orb-icon svg { animation-delay: 1.0s; }
+    .col-left .pill-card:nth-child(4) .orb-icon svg { animation-delay: 1.5s; }
+    .col-left .pill-card:nth-child(5) .orb-icon svg { animation-delay: 2.0s; }
+    .col-left .pill-card:nth-child(6) .orb-icon svg { animation-delay: 2.5s; }
+
+    .col-right .pill-card:nth-child(1) .orb-icon svg { animation-delay: 0.3s; }
+    .col-right .pill-card:nth-child(2) .orb-icon svg { animation-delay: 0.8s; }
+    .col-right .pill-card:nth-child(3) .orb-icon svg { animation-delay: 1.3s; }
+    .col-right .pill-card:nth-child(4) .orb-icon svg { animation-delay: 1.8s; }
+    .col-right .pill-card:nth-child(5) .orb-icon svg { animation-delay: 2.3s; }
+
+    @keyframes iconFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      35% {
+        transform: translateY(-4px) rotate(5deg) scale(1.06);
+      }
+      70% {
+        transform: translateY(2px) rotate(-4deg) scale(0.98);
+      }
+    }
+
+    .pill-card:hover .orb-icon svg {
+      animation: iconPop 0.5s ease forwards;
+    }
+
+    @keyframes iconPop {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.22) rotate(-8deg); }
+      100% { transform: scale(1.15) rotate(4deg); }
+    }
+
+    /* Label Teks Tombol */
+    .pill-text {
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+      font-size: clamp(0.68rem, 2.7vw, 0.82rem);
+      line-height: 1.3;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .pill-text.admin-big {
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+      letter-spacing: 1px;
+    }
+
+    /* Hiasan Footer Ornamen Bawah */
+    .footer-ornament {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--gold-bright);
+      opacity: 0.9;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-ornament .divider-stars {
+      font-size: 0.95rem;
+      letter-spacing: 8px;
+      text-shadow: 0 0 10px rgba(255, 224, 130, 0.85);
+      margin-bottom: 4px;
+    }
+
+    .footer-ornament p {
+      font-size: 0.72rem;
+      letter-spacing: 1.2px;
+      color: rgba(255, 246, 204, 0.85);
+      text-transform: uppercase;
+    }
+
+    /* Responsif untuk layar sangat kecil */
+    @media (max-width: 360px) {
+      .col-left .pill-card { padding-left: 48px; }
+      .col-right .pill-card { padding-right: 48px; }
+      .orb-icon { width: 54px; height: 54px; }
+      .orb-icon svg { width: 36px; height: 36px; }
+      .lantern-wrap { width: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <div class="islamic-geo"></div>
+
+  <!-- ORNAMEN MANDALA GEOMETRIS BERPUTAR DI LATAR BELAKANG -->
+  <svg class="bg-mandala" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="94" stroke="#FFE699" stroke-width="0.8" stroke-dasharray="4 4"/>
+    <circle cx="100" cy="100" r="78" stroke="#D4AF37" stroke-width="1"/>
+    <rect x="44" y="44" width="112" height="112" stroke="#FFE699" stroke-width="0.8"/>
+    <rect x="44" y="44" width="112" height="112" stroke="#FFE699" stroke-width="0.8" transform="rotate(45 100 100)"/>
+    <rect x="56" y="56" width="88" height="88" stroke="#D4AF37" stroke-width="0.7" transform="rotate(22.5 100 100)"/>
+    <circle cx="100" cy="100" r="42" stroke="#D4AF37" stroke-width="1"/>
+  </svg>
+
+  <!-- SILUET KUBAH MASJID & MENARA EMAS DI BAGIAN BAWAH LAYAR -->
+  <svg class="mosque-skyline" viewBox="0 0 600 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mosqueFill" x1="300" y1="15" x2="300" y2="130" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28"/>
+        <stop offset="60%" stop-color="#0E2538" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#040D16" stop-opacity="0.95"/>
+      </linearGradient>
+      <linearGradient id="mosqueStroke" x1="0" y1="20" x2="600" y2="120" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFE699" stop-opacity="0.2"/>
+        <stop offset="50%" stop-color="#FFE699" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#FFE699" stop-opacity="0.2"/>
+      </linearGradient>
+    </defs>
+    <!-- Bulan Sabit Puncak Kubah Utama -->
+    <path d="M300 6C296 9 296 15 300 18C298 15 298 9 300 6Z" fill="#FFF3B8"/>
+    <line x1="300" y1="16" x2="300" y2="26" stroke="#FFE699" stroke-width="1.5"/>
+
+    <!-- Siluet Bangunan Masjid, Kubah Utama, Kubah Samping & Dua Menara -->
+    <path d="M0 130 V106 H55 V62 L63 44 L71 62 V106 H115 C115 84 135 72 150 64 C165 72 185 84 185 106 H215 C215 65 262 42 300 26 C338 42 385 65 385 106 H415 C415 84 435 72 450 64 C465 72 485 84 485 106 H529 V62 L537 44 L545 62 V106 H600 V130 Z" 
+          fill="url(#mosqueFill)" stroke="url(#mosqueStroke)" stroke-width="1.5"/>
+
+    <!-- Jendela Lengkungan Mihrab Kecil pada Masjid -->
+    <path d="M292 118 V102 C292 96 300 92 300 92 C300 92 308 96 308 102 V118" stroke="#FFE699" stroke-opacity="0.45" stroke-width="1.2"/>
+    <path d="M268 118 V105 C268 100 274 97 274 97 C274 97 280 100 280 105 V118" stroke="#FFE699" stroke-opacity="0.35" stroke-width="1"/>
+    <path d="M320 118 V105 C320 100 326 97 326 97 C326 97 332 100 332 105 V118" stroke="#FFE699" stroke-opacity="0.35" stroke-width="1"/>
+  </svg>
+
+  <canvas id="fx-canvas"></canvas>
+
+  <div class="wrapper">
+
+    <!-- LENTERA EMAS ISLAMI KIRI -->
+    <div class="lantern-wrap lantern-left">
+      <svg viewBox="0 0 64 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="32" y1="0" x2="32" y2="34" stroke="#FFE699" stroke-width="1.8"/>
+        <circle cx="32" cy="37" r="3.5" stroke="#FFE699" stroke-width="1.5"/>
+        <!-- Kubah Lentera -->
+        <path d="M18 54 C18 45 26 41 32 40 C38 41 46 45 46 54 H18 Z" fill="#183852" stroke="#F0CB62" stroke-width="1.8"/>
+        <!-- Badan Kaca Lentera -->
+        <polygon points="16,54 48,54 43,92 21,92" fill="#FFF3B8" fill-opacity="0.22" stroke="#FFE699" stroke-width="1.8"/>
+        <!-- Cahaya Lilin di Dalam Lentera -->
+        <ellipse class="lantern-flame" cx="32" cy="74" rx="8" ry="12" fill="#FDE047" fill-opacity="0.85"/>
+        <circle class="lantern-flame" cx="32" cy="74" r="4" fill="#FFFFFF"/>
+        <!-- Jeruji Emas Lentera -->
+        <line x1="26" y1="54" x2="28" y2="92" stroke="#D4AF37" stroke-width="1.2"/>
+        <line x1="38" y1="54" x2="36" y2="92" stroke="#D4AF37" stroke-width="1.2"/>
+        <!-- Dasar & Rumbai Lentera -->
+        <polygon points="21,92 43,92 38,101 26,101" fill="#183852" stroke="#F0CB62" stroke-width="1.6"/>
+        <line x1="32" y1="101" x2="32" y2="116" stroke="#FFE699" stroke-width="1.5"/>
+        <circle cx="32" cy="118" r="2.2" fill="#FFF3B8"/>
+      </svg>
+    </div>
+
+    <!-- LENTERA EMAS ISLAMI KANAN -->
+    <div class="lantern-wrap lantern-right">
+      <svg viewBox="0 0 64 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="32" y1="0" x2="32" y2="34" stroke="#FFE699" stroke-width="1.8"/>
+        <circle cx="32" cy="37" r="3.5" stroke="#FFE699" stroke-width="1.5"/>
+        <!-- Kubah Lentera -->
+        <path d="M18 54 C18 45 26 41 32 40 C38 41 46 45 46 54 H18 Z" fill="#183852" stroke="#F0CB62" stroke-width="1.8"/>
+        <!-- Badan Kaca Lentera -->
+        <polygon points="16,54 48,54 43,92 21,92" fill="#FFF3B8" fill-opacity="0.22" stroke="#FFE699" stroke-width="1.8"/>
+        <!-- Cahaya Lilin di Dalam Lentera -->
+        <ellipse class="lantern-flame" cx="32" cy="74" rx="8" ry="12" fill="#FDE047" fill-opacity="0.85"/>
+        <circle class="lantern-flame" cx="32" cy="74" r="4" fill="#FFFFFF"/>
+        <!-- Jeruji Emas Lentera -->
+        <line x1="26" y1="54" x2="28" y2="92" stroke="#D4AF37" stroke-width="1.2"/>
+        <line x1="38" y1="54" x2="36" y2="92" stroke="#D4AF37" stroke-width="1.2"/>
+        <!-- Dasar & Rumbai Lentera -->
+        <polygon points="21,92 43,92 38,101 26,101" fill="#183852" stroke="#F0CB62" stroke-width="1.6"/>
+        <line x1="32" y1="101" x2="32" y2="116" stroke="#FFE699" stroke-width="1.5"/>
+        <circle cx="32" cy="118" r="2.2" fill="#FFF3B8"/>
+      </svg>
+    </div>
+
+    <!-- BINGKAI KUBAH EMAS HEADER DENGAN BULAN SABIT & BINTANG -->
+    <header class="header-box">
+      <svg class="dome-svg" viewBox="0 0 500 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldStroke" x1="0" y1="0" x2="500" y2="205" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF3B8"/>
+            <stop offset="30%" stop-color="#D4AF37"/>
+            <stop offset="50%" stop-color="#FFF8D6"/>
+            <stop offset="75%" stop-color="#B88924"/>
+            <stop offset="100%" stop-color="#FFE699"/>
+          </linearGradient>
+          <linearGradient id="domeFill" x1="250" y1="20" x2="250" y2="190" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#193A54" stop-opacity="0.94"/>
+            <stop offset="50%" stop-color="#0E2538" stop-opacity="0.97"/>
+            <stop offset="100%" stop-color="#081724" stop-opacity="0.98"/>
+          </linearGradient>
+          <filter id="glowGold" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+
+        <!-- Ornamen Bulan Sabit & Bintang di Puncak Kubah -->
+        <path d="M247 4 A8 8 0 1 0 256 15 A6.5 6.5 0 1 1 247 4 Z" fill="#FFF3B8"/>
+        <circle cx="255" cy="8" r="1.6" fill="#FFF3B8"/>
+        <line x1="250" y1="16" x2="250" y2="23" stroke="#FFE699" stroke-width="1.5"/>
+
+        <!-- Kubah Lancip Atas & Mahkota Bawah -->
+        <path d="M210 46 C225 38, 240 28, 250 21 C260 28, 275 38, 290 46 Z" fill="url(#domeFill)" stroke="url(#goldStroke)" stroke-width="2.2"/>
+        <path d="M250 198 L288 172 L212 172 Z" fill="url(#domeFill)" stroke="url(#goldStroke)" stroke-width="2"/>
+        <circle cx="250" cy="185" r="3" fill="#FFF3B8"/>
+
+        <!-- Badan Bingkai Utama -->
+        <path d="M55 46 H445 C455 72 475 90 490 109 C475 128 455 146 445 172 H55 C45 146 25 128 10 109 C25 90 45 72 55 46 Z" 
+              fill="url(#domeFill)" stroke="url(#goldStroke)" stroke-width="3.5" filter="url(#glowGold)"/>
+
+        <!-- Garis Bingkai Dalam Tipis -->
+        <path d="M62 54 H438 C447 77 464 93 478 109 C464 125 447 141 438 164 H62 C53 141 36 125 22 109 C36 93 53 77 62 54 Z" 
+              stroke="url(#goldStroke)" stroke-width="1.2" stroke-opacity="0.75"/>
+
+        <!-- Hiasan Permata Samping Kiri & Kanan -->
+        <polygon points="22,109 30,103 38,109 30,115" fill="#FFF3B8"/>
+        <polygon points="478,109 470,103 462,109 470,115" fill="#FFF3B8"/>
+
+        <!-- Ukiran Lengkungan Klasik Atas & Bawah -->
+        <path d="M180 54 C202 70, 228 70, 250 56 C272 70, 298 70, 320 54" stroke="url(#goldStroke)" stroke-width="2" fill="none"/>
+        <path d="M180 164 C202 148, 228 148, 250 162 C272 148, 298 148, 320 164" stroke="url(#goldStroke)" stroke-width="2" fill="none"/>
+      </svg>
+
+      <div class="header-text-overlay">
+        <div class="header-badge-mini">✦ PELAYANAN TERPADU ✦</div>
+        <div class="title-line-1">DIGITAL SERVICE KUA</div>
+        <div class="title-line-2">LOA KULU</div>
+      </div>
+    </header>
+
+    <!-- PANEL UTAMA 2 KOLOM DENGAN LENGKUNGAN MIHRAB & HIASAN SUDUT -->
+    <main class="glass-board">
+
+      <!-- Lengkungan Mihrab Islami di Bagian Atas Panel -->
+      <svg class="mihrab-arch-bg" viewBox="0 0 400 100" fill="none" preserveAspectRatio="none">
+        <path d="M10 100 C10 55, 110 25, 200 6 C290 25, 390 55, 390 100" stroke="#FFE699" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <path d="M35 100 C35 65, 120 38, 200 20 C280 38, 365 65, 365 100" stroke="#D4AF37" stroke-width="1"/>
+      </svg>
+
+      <!-- Ornamen Sudut Emas -->
+      <svg class="corner-ornament corner-tl" viewBox="0 0 40 40" fill="none">
+        <path d="M4 36 V14 C4 8 8 4 14 4 H36" stroke="#FFE699" stroke-width="2"/>
+        <path d="M10 30 V16 C10 12 12 10 16 10 H30" stroke="#D4AF37" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="2.5" fill="#FFF3B8"/>
+      </svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 40 40" fill="none">
+        <path d="M4 36 V14 C4 8 8 4 14 4 H36" stroke="#FFE699" stroke-width="2"/>
+        <path d="M10 30 V16 C10 12 12 10 16 10 H30" stroke="#D4AF37" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="2.5" fill="#FFF3B8"/>
+      </svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 40 40" fill="none">
+        <path d="M4 36 V14 C4 8 8 4 14 4 H36" stroke="#FFE699" stroke-width="2"/>
+        <path d="M10 30 V16 C10 12 12 10 16 10 H30" stroke="#D4AF37" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="2.5" fill="#FFF3B8"/>
+      </svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 40 40" fill="none">
+        <path d="M4 36 V14 C4 8 8 4 14 4 H36" stroke="#FFE699" stroke-width="2"/>
+        <path d="M10 30 V16 C10 12 12 10 16 10 H30" stroke="#D4AF37" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="2.5" fill="#FFF3B8"/>
+      </svg>
+
+      <!-- Garis Pemisah Tengah -->
+      <div class="center-divider"></div>
+
+      <div class="two-col-grid">
+
+        <!-- KOLOM KIRI (6 TOMBOL) -->
+        <div class="col-left">
+
+          <!-- 1. BUKU TAMU -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfay035HBZKF8sCGYXW7qtXqli0nxIMKUJX-a3DK5xVfRMuqg/viewform?usp=sharing&ouid=116309565768657875095" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bookCover" x1="12" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8"/>
+                    <stop offset="100%" stop-color="#0369A1"/>
+                  </linearGradient>
+                  <linearGradient id="penGold" x1="34" y1="14" x2="54" y2="44" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FEF08A"/>
+                    <stop offset="100%" stop-color="#D97706"/>
+                  </linearGradient>
+                </defs>
+                <rect x="14" y="10" width="32" height="44" rx="5" fill="url(#bookCover)" stroke="#BAE6FD" stroke-width="1.5"/>
+                <rect x="19" y="15" width="22" height="34" rx="2" fill="#F8FAFC"/>
+                <line x1="23" y1="22" x2="37" y2="22" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <line x1="23" y1="28" x2="35" y2="28" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <line x1="23" y1="34" x2="32" y2="34" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="14" cy="18" r="2.2" fill="#FDE047"/>
+                <circle cx="14" cy="27" r="2.2" fill="#FDE047"/>
+                <circle cx="14" cy="36" r="2.2" fill="#FDE047"/>
+                <circle cx="14" cy="45" r="2.2" fill="#FDE047"/>
+                <path d="M48 16L53 21L38 36L32 37L33 31L48 16Z" fill="url(#penGold)" stroke="#FFFBEB" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="pill-text">BUKU<br>TAMU</div>
+          </a>
+
+          <!-- 2. FORMULIR & SURAT PERNYATAAN -->
+          <a href="https://drive.google.com/drive/folders/1fFuWNdgQflY3ljUtTEuqg96qCfbU0QCJ" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="boardGrad" x1="14" y1="12" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FBBF24"/>
+                    <stop offset="100%" stop-color="#B45309"/>
+                  </linearGradient>
+                </defs>
+                <rect x="14" y="13" width="36" height="42" rx="6" fill="url(#boardGrad)" stroke="#FDE68A" stroke-width="1.5"/>
+                <rect x="19" y="19" width="26" height="31" rx="2.5" fill="#FFFFFF"/>
+                <rect x="24" y="9" width="16" height="7" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+                <path d="M23 27L25 29L29 25" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="32" y1="27" x2="41" y2="27" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                <path d="M23 35L25 37L29 33" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="32" y1="35" x2="41" y2="35" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                <line x1="23" y1="43" x2="39" y2="43" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="pill-text">FORMULIR &amp;<br>SURAT<br>PERNYATAAN</div>
+          </a>
+
+          <!-- 3. DAFTAR NIKAH -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeFzSIQBkLrQdzXNqflzShhKGPe32AZInouyeTrdupW8FKaGA/viewform?usp=sharing&ouid=116309565768657875095" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ringGold1" x1="12" y1="24" x2="38" y2="50" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FEF08A"/>
+                    <stop offset="50%" stop-color="#F59E0B"/>
+                    <stop offset="100%" stop-color="#B45309"/>
+                  </linearGradient>
+                  <linearGradient id="ringGold2" x1="26" y1="24" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FDE047"/>
+                    <stop offset="100%" stop-color="#D97706"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 23C32 23 24 17.5 24 13C24 10.5 26 9 28.2 9C29.8 9 31.2 9.9 32 11.2C32.8 9.9 34.2 9 35.8 9C38 9 40 10.5 40 13C40 17.5 32 23 32 23Z" fill="#FB7185" stroke="#FFE4E6" stroke-width="1"/>
+                <circle cx="25" cy="38" r="12" stroke="url(#ringGold1)" stroke-width="4.5"/>
+                <circle cx="39" cy="38" r="12" stroke="url(#ringGold2)" stroke-width="4.5"/>
+              </svg>
+            </div>
+            <div class="pill-text">DAFTAR<br>NIKAH</div>
+          </a>
+
+          <!-- 4. SURAT REKOMENDASI -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8th7dv5aM3sX5rQbDR-K8ZMT2v8UIrorcb1X1HPn-jb_Etg/viewform?usp=sharing&ouid=116309565768657875095" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="16" y="11" width="30" height="40" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="22" y1="20" x2="40" y2="20" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="22" y1="27" x2="38" y2="27" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <line x1="22" y1="34" x2="32" y2="34" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="43" cy="43" r="10" fill="#10B981" stroke="#ECFDF5" stroke-width="1.8"/>
+                <path d="M39 43L42 46L48 40" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="pill-text">SURAT<br>REKOMENDASI</div>
+          </a>
+
+          <!-- 5. SURAT KETERANGAN BELUM MENIKAH -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoVFqz770uCRxFzHG8Sx9mXs8J0I6NT7-M5hgcqqZtFBPuMQ/viewform?usp=sharing&ouid=116309565768657875095" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="15" y="11" width="28" height="38" rx="4" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.5"/>
+                <line x1="21" y1="20" x2="36" y2="20" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+                <line x1="21" y1="27" x2="33" y2="27" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="41" cy="42" r="9.5" stroke="#FBBF24" stroke-width="3.5" fill="#0F172A" fill-opacity="0.3"/>
+                <polygon points="41,26 46,30 41,34 36,30" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="pill-text">SURAT<br>KETERANGAN<br>BELUM MENIKAH</div>
+          </a>
+
+          <!-- 6. LEGALISIR BUKU NIKAH -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7fBoSJrj98RgDXBM_ZEIVUjkDKcT34N0z0DUfrjFNpp_C1g/viewform?usp=sharing&ouid=116309565768657875095" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="11" width="28" height="40" rx="4" fill="#065F46" stroke="#34D399" stroke-width="1.5"/>
+                <circle cx="28" cy="27" r="6" fill="#FBBF24"/>
+                <line x1="21" y1="38" x2="35" y2="38" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M40 36H48L46 43H42L40 36Z" fill="#F59E0B"/>
+                <rect x="36" y="43" width="16" height="5" rx="2" fill="#FDE047"/>
+                <rect x="35" y="48" width="18" height="3" rx="1.5" fill="#38BDF8"/>
+              </svg>
+            </div>
+            <div class="pill-text">LEGALISIR<br>BUKU NIKAH</div>
+          </a>
+
+        </div>
+
+        <!-- KOLOM KANAN (5 TOMBOL) -->
+        <div class="col-right">
+
+          <!-- 1. SURAT TAUKIL WALI -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfMTT6wvAk0fz0GIxLe39DhLrqJzIIp8w6hwEDDeFjJLBXuIA/viewform?usp=sharing&ouid=116309565768657875095" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="pill-text">SURAT<br>TAUKIL<br>WALI</div>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="18" y="10" width="28" height="26" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+                <circle cx="32" cy="21" r="5" fill="#10B981"/>
+                <path d="M12 37L23 32L32 38L41 32L52 37L46 48L32 51L18 48L12 37Z" fill="#FDBA74" stroke="#9A3412" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M25 41L32 45L39 41" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 2. OBSERVASI DAN PENELITIAN -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScVQhCn7k5RFvnbOSgP9Uz1MxXpb2AOn_tf5uOPt__IGnokAQ/viewform?usp=sharing&ouid=116309565768657875095" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="pill-text">OBSERVASI<br>DAN<br>PENELITIAN</div>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="29" cy="28" r="14" fill="#0EA5E9" fill-opacity="0.3" stroke="#BAE6FD" stroke-width="3"/>
+                <rect x="22" y="29" width="3.5" height="7" rx="1" fill="#FDE047"/>
+                <rect x="27.5" y="24" width="3.5" height="12" rx="1" fill="#34D399"/>
+                <rect x="33" y="20" width="3.5" height="16" rx="1" fill="#F472B6"/>
+                <path d="M39 39L50 50" stroke="#F59E0B" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 3. SUKET TIDAK MEMENUHI SYARAT NIKAH -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdUbVFXlvB9eWj-KbAUkTlQnmW1RGtNoGkX8a-Xed4XgVx8Ew/viewform?usp=sharing&ouid=116309565768657875095" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="pill-text">SUKET TIDAK<br>MEMENUHI<br>SYARAT NIKAH</div>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="16" y="11" width="28" height="38" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+                <line x1="22" y1="20" x2="36" y2="20" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                <line x1="22" y1="27" x2="32" y2="27" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <path d="M42 29L53 49H31L42 29Z" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5" stroke-linejoin="round"/>
+                <line x1="42" y1="36" x2="42" y2="42" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="42" cy="45.5" r="1.3" fill="#1E293B"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 4. UPLOAD ARSIP -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScrnVz46gLQ5qCigdXHMy9cChMVYYddA_CrLvYFoERNUCJNbA/viewform?usp=sharing&ouid=116309565768657875095" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="pill-text">UPLOAD<br>ARSIP</div>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 39H46C50.4 39 54 35.4 54 31C54 26.9 50.9 23.5 46.9 23.1C45.3 16.7 39.5 12 32.5 12C24.7 12 18.3 17.9 17.6 25.5C14.4 26.4 12 29.3 12 32.8C12 36.2 15.1 39 19 39Z" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.5"/>
+                <rect x="21" y="34" width="22" height="16" rx="3" fill="#FBBF24" stroke="#FEF08A" stroke-width="1.2"/>
+                <path d="M32 45V30M32 30L27 35M32 30L37 35" stroke="#0284C7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 5. ADMIN -->
+          <a href="https://linktr.ee/SALAMKUALOAKULU" target="_blank" rel="noopener noreferrer" class="pill-card">
+            <span class="pill-shine"></span>
+            <div class="pill-text admin-big">ADMIN</div>
+            <div class="orb-icon">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="23" r="9" fill="#FDBA74"/>
+                <path d="M21 21C21 15.5 25 13 30 13C35 13 39 15.5 39 21C36 18 24 18 21 21Z" fill="#1E293B"/>
+                <path d="M15 48C15 39.5 21.5 35 30 35C38.5 35 45 39.5 45 48" fill="#2563EB" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round"/>
+                <polygon points="30,36 28,44 30,47 32,44" fill="#FACC15"/>
+                <circle cx="46" cy="43" r="8" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5"/>
+                <circle cx="46" cy="43" r="3" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- ORNAMEN PENUTUP BAWAH -->
+      <div class="footer-ornament">
+        <div class="divider-stars">☪ ✦ ❖ ✦ ☪</div>
+        <p>Kantor Urusan Agama Kecamatan Loa Kulu</p>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ANIMASI PARTIKEL EMAS, BINTANG JATUH & GELOMBANG CAHAYA -->
+  <script>
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [], shootingStars = [], time = 0;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Partikel Cahaya Emas Melayang
+    for (let i = 0; i < 48; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.6 + 0.8,
+        vy: -(Math.random() * 0.45 + 0.15),
+        vx: (Math.random() - 0.5) * 0.3,
+        a: Math.random() * 0.85 + 0.2,
+        da: (Math.random() * 0.018 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+      });
+    }
+
+    // Bintang Jatuh Halus Sesekali
+    function spawnShootingStar() {
+      shootingStars.push({
+        x: Math.random() * w * 0.8,
+        y: Math.random() * h * 0.35,
+        len: Math.random() * 70 + 40,
+        speed: Math.random() * 6 + 5,
+        alpha: 1
+      });
+    }
+    setInterval(spawnShootingStar, 3800);
+
+    function drawWaves() {
+      ctx.save();
+      for (let line = 0; line < 3; line++) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(229, 190, 83, ${0.11 - line * 0.025})`;
+        ctx.lineWidth = 1.3;
+        for (let x = 0; x <= w; x += 15) {
+          const y = h * 0.78 + line * 22 + Math.sin(x * 0.006 + time + line) * 24;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      time += 0.016;
+      drawWaves();
+
+      // Gambar Partikel Emas
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.a += p.da;
+        if (p.a > 0.95 || p.a < 0.15) p.da *= -1;
+        if (p.y < -10) {
+          p.y = h + 10;
+          p.x = Math.random() * w;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 232, 155, ${p.a})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = '#ffd54f';
+        ctx.fill();
+      });
+
+      // Gambar Bintang Jatuh
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const s = shootingStars[i];
+        s.x += s.speed;
+        s.y += s.speed * 0.45;
+        s.alpha -= 0.022;
+
+        if (s.alpha <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.len, s.y - s.len * 0.45);
+        grad.addColorStop(0, `rgba(255, 246, 204, ${s.alpha})`);
+        grad.addColorStop(1, 'rgba(255, 246, 204, 0)');
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.8;
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.len, s.y - s.len * 0.45);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
