@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Service KUA Loa Kulu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-navy: #07192b;
+      --bg-teal: #113447;
+      --gold-bright: #ffe699;
+      --gold-mid: #d4af37;
+      --gold-dark: #8c6719;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(180deg, #071a2c 0%, #103247 45%, #0c2638 75%, #1d2b24 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Efek Bokeh & Cahaya Emas di Latar Belakang */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 50% 18%, rgba(255, 224, 130, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 20% 55%, rgba(46, 139, 155, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 80% 75%, rgba(212, 175, 55, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 50% 98%, rgba(255, 215, 115, 0.28) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Pola Geometris Islami di Sudut Atas */
+    .islamic-geo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 260px;
+      opacity: 0.12;
+      background-image: radial-gradient(circle, #ffe699 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Canvas Animasi Partikel & Gelombang Cahaya */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Kontainer Utama Mobile-First */
+    .wrapper {
+      width: 100%;
+      max-width: 520px;
+      padding: 18px 14px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= HEADER BINGKAI KUBAH EMAS ================= */
+    .header-box {
+      position: relative;
+      width: 100%;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.6));
+    }
+
+    .dome-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .header-text-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 36px 16px;
+    }
+
+    .title-line-1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.05rem, 4.3vw, 1.35rem);
+      letter-spacing: 0.8px;
+      background: linear-gradient(180deg, #fff6cc 0%, #e5be53 55%, #b3831e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+      margin-bottom: 4px;
+    }
+
+    .title-line-2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 14px rgba(255, 224, 130, 0.4);
+    }
+
+    /* ================= PANEL KACA UTAMA ================= */
+    .glass-board {
+      background: linear-gradient(180deg, rgba(16, 44, 66, 0.52) 0%, rgba(11, 31, 48, 0.68) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.42);
+      border-radius: 30px;
+      padding: 22px 12px 28px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 
+        0 18px 40px rgba(0, 0, 0, 0.5),
+        inset 0 0 25px rgba(255, 230, 153, 0.08);
+    }
+
+    /* GRID 2 KOLOM SEPERTI DI GAMBAR */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Efek Zig-Zag: Kolom kanan turun sedikit lebih rendah */
+    .col-right {
+      margin-top: 34px;
+    }
+
+    /* ================= DESAIN TOMBOL KAPSUL EMAS ================= */
+    .pill-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 64px;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(24, 54, 78, 0.82), rgba(12, 28, 44, 0.92));
+      border: 1.5px solid rgba(229, 190, 83, 0.65);
+      border-radius: 40px;
+      box-shadow: 
+        0 6px 16px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 246, 204, 0.25),
+        0 0 12px rgba(212, 175, 55, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pill-card:hover, .pill-card:active {
+      transform: translateY(-3px) scale(1.02);
+      border-color: #fff2b2;
+      box-shadow: 
+        0 10px 22px rgba(0, 0, 0, 0.6),
+        0 0 18px rgba(255, 224, 130, 0.5);
+    }
+
+    /* Kolom Kiri: Ikon di Kiri, Teks di Kanan */
+    .col-left .pill-card {
+      padding: 8px 10px 8px 54px;
+      border-top-left-radius: 34px;
+      border-bottom-left-radius: 34px;
+      border-top-right-radius: 18px;
+      border-bottom-right-radius: 18px;
+    }
+
+    /* Kolom Kanan: Teks di Kiri, Ikon di Kanan */
+    .col-right .pill-card {
+      padding: 8px 54px 8px 10px;
+      border-top-right-radius: 34px;
+      border-bottom-right-radius: 34px;
+      border-top-left-radius: 18px;
+      border-bottom-left-radius: 18px;
+    }
+
+    /* Lingkaran Ikon 3D */
+    .orb-icon {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2b587a, #0d2133 75%);
+      border: 2px solid #e5be53;
+      box-shadow: 
+        0 0 16px rgba(255, 224, 130, 0.45),
+        inset 0 0 12px rgba(255, 246, 204, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .col-left .orb-icon {
+      left: -6px;
+    }
+
+    .col-right .orb-icon {
+      right: -6px;
+    }
+
+    .orb-icon img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6));
+      transition: transform 0.3s ease;
+    }
+
+    .pill-card:hover .orb-icon img {
+      transform: scale(1.12);
+    }
+
+    /* Label Teks Tombol */
+    .pill-text {
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+      font-size: clamp(0.68rem, 2.7vw, 0.82rem);
+      line-height: 1.3;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .pill-text.admin-big {
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+      letter-spacing: 1px;
+    }
+
+    /* Responsif untuk layar sangat kecil */
+    @media (max-width: 360px) {
+      .col-left .pill-card { padding-left: 48px; }
+      .col-right .pill-card { padding-right: 48px; }
+      .orb-icon { width: 54px; height: 54px; }
+      .orb-icon img { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <div class="islamic-geo"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <div class="wrapper">
+
+    <!-- BINGKAI KUBAH EMAS HEADER -->
+    <header class="header-box">
+      <svg class="dome-svg" viewBox="0 0 500 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldStroke" x1="0" y1="0" x2="500" y2="185" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF3B8"/>
+            <stop offset="30%" stop-color="#D4AF37"/>
+            <stop offset="50%" stop-color="#FFF8D6"/>
+            <stop offset="75%" stop-color="#B88924"/>
+            <stop offset="100%" stop-color="#FFE699"/>
+          </linearGradient>
+          <linearGradient id="domeFill" x1="250" y1="15" x2="250" y2="170" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#193A54" stop-opacity="0.92"/>
+            <stop offset="50%" stop-color="#0E2538" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#081724" stop-opacity="0.96"/>
+          </linearGradient>
+          <filter id="glowGold" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+
+        <!-- Mahkota Kubah Atas & Bawah -->
+        <path d="M250 6 L285 32 L215 32 Z" fill="url(#domeFill)" stroke="url(#goldStroke)" stroke-width="2"/>
+        <path d="M250 179 L285 153 L215 153 Z" fill="url(#domeFill)" stroke="url(#goldStroke)" stroke-width="2"/>
+
+        <!-- Badan Bingkai Utama -->
+        <path d="M55 32 H445 C455 58 475 76 490 92.5 C475 109 455 127 445 153 H55 C45 127 25 109 10 92.5 C25 76 45 58 55 32 Z" 
+              fill="url(#domeFill)" stroke="url(#goldStroke)" stroke-width="3.5" filter="url(#glowGold)"/>
+
+        <!-- Garis Bingkai Dalam Tipis -->
+        <path d="M62 40 H438 C447 63 464 79 478 92.5 C464 106 447 122 438 145 H62 C53 122 36 106 22 92.5 C36 79 53 63 62 40 Z" 
+              stroke="url(#goldStroke)" stroke-width="1.2" stroke-opacity="0.75"/>
+
+        <!-- Ukiran Lengkungan Klasik Atas & Bawah -->
+        <path d="M185 40 C205 55, 230 55, 250 42 C270 55, 295 55, 315 40" stroke="url(#goldStroke)" stroke-width="2" fill="none"/>
+        <path d="M185 145 C205 130, 230 130, 250 143 C270 130, 295 130, 315 145" stroke="url(#goldStroke)" stroke-width="2" fill="none"/>
+      </svg>
+
+      <div class="header-text-overlay">
+        <div class="title-line-1">DIGITAL SERVICE KUA</div>
+        <div class="title-line-2">LOA KULU</div>
+      </div>
+    </header>
+
+    <!-- PANEL UTAMA 2 KOLOM -->
+    <main class="glass-board">
+      <div class="two-col-grid">
+
+        <!-- KOLOM KIRI (6 TOMBOL) -->
+        <div class="col-left">
+
+          <!-- 1. BUKU TAMU -->
+          <a href="#buku-tamu" class="pill-card">
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/spiral-bound-booklet.png" alt="Buku Tamu">
+            </div>
+            <div class="pill-text">BUKU<br>TAMU</div>
+          </a>
+
+          <!-- 2. FORMULIR & SURAT PERNYATAAN -->
+          <a href="#formulir" class="pill-card">
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/clipboard.png" alt="Formulir">
+            </div>
+            <div class="pill-text">FORMULIR &amp;<br>SURAT<br>PERNYATAAN</div>
+          </a>
+
+          <!-- 3. DAFTAR NIKAH -->
+          <a href="#daftar-nikah" class="pill-card">
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/wedding-rings.png" alt="Daftar Nikah">
+            </div>
+            <div class="pill-text">DAFTAR<br>NIKAH</div>
+          </a>
+
+          <!-- 4. SURAT REKOMENDASI -->
+          <a href="#surat-rekomendasi" class="pill-card">
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/document.png" alt="Surat Rekomendasi">
+            </div>
+            <div class="pill-text">SURAT<br>REKOMENDASI</div>
+          </a>
+
+          <!-- 5. SURAT KETERANGAN BELUM MENIKAH -->
+          <a href="#belum-menikah" class="pill-card">
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/diamond-ring.png" alt="Belum Menikah">
+            </div>
+            <div class="pill-text">SURAT<br>KETERANGAN<br>BELUM MENIKAH</div>
+          </a>
+
+          <!-- 6. LEGALISIR BUKU NIKAH -->
+          <a href="#legalisir" class="pill-card">
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/diploma.png" alt="Legalisir">
+            </div>
+            <div class="pill-text">LEGALISIR<br>BUKU NIKAH</div>
+          </a>
+
+        </div>
+
+        <!-- KOLOM KANAN (5 TOMBOL) -->
+        <div class="col-right">
+
+          <!-- 1. SURAT TAUKIL WALI -->
+          <a href="#taukil-wali" class="pill-card">
+            <div class="pill-text">SURAT<br>TAUKIL<br>WALI</div>
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/handshake.png" alt="Taukil Wali">
+            </div>
+          </a>
+
+          <!-- 2. OBSERVASI DAN PENELITIAN -->
+          <a href="#observasi" class="pill-card">
+            <div class="pill-text">OBSERVASI<br>DAN<br>PENELITIAN</div>
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/search.png" alt="Observasi">
+            </div>
+          </a>
+
+          <!-- 3. SUKET TIDAK MEMENUHI SYARAT NIKAH -->
+          <a href="#suket-tidak-memenuhi" class="pill-card">
+            <div class="pill-text">SUKET TIDAK<br>MEMENUHI<br>SYARAT NIKAH</div>
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/error.png" alt="Suket">
+            </div>
+          </a>
+
+          <!-- 4. UPLOAD ARSIP -->
+          <a href="#upload-arsip" class="pill-card">
+            <div class="pill-text">UPLOAD<br>ARSIP</div>
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/upload-to-cloud.png" alt="Upload Arsip">
+            </div>
+          </a>
+
+          <!-- 5. ADMIN -->
+          <a href="#admin" class="pill-card">
+            <div class="pill-text admin-big">ADMIN</div>
+            <div class="orb-icon">
+              <img src="https://img.icons8.com/3d-fluency/94/businessman.png" alt="Admin">
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ANIMASI PARTIKEL EMAS & GELOMBANG CAHAYA HALUS -->
+  <script>
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [], time = 0;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.5 + 0.8,
+        vy: -(Math.random() * 0.4 + 0.15),
+        vx: (Math.random() - 0.5) * 0.25,
+        a: Math.random() * 0.8 + 0.2,
+        da: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+      });
+    }
+
+    function drawWaves() {
+      ctx.save();
+      for (let line = 0; line < 3; line++) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(229, 190, 83, ${0.09 - line * 0.02})`;
+        ctx.lineWidth = 1.2;
+        for (let x = 0; x <= w; x += 15) {
+          const y = h * 0.78 + line * 22 + Math.sin(x * 0.006 + time + line) * 24;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      time += 0.015;
+      drawWaves();
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.a += p.da;
+        if (p.a > 0.95 || p.a < 0.15) p.da *= -1;
+        if (p.y < -10) {
+          p.y = h + 10;
+          p.x = Math.random() * w;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 232, 155, ${p.a})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = '#ffd54f';
+        ctx.fill();
+      });
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
